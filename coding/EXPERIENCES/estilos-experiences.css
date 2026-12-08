@@ -1,0 +1,273 @@
+.xp-hero {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.imagen-fondo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-encima {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.oswald {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+}
+
+:root {
+    --rojo: #ff0000;
+    --negro: #111;
+    --gris-logo: #fafafa;
+    --corte: 0.5em;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- Mapa ---------- */
+.mapa {
+    position: relative;
+    max-width: 1700px;
+    margin: 0 auto;
+    aspect-ratio: 1700 / 1000;
+    container-type: inline-size;
+}
+
+.mapa>img,
+.mapa>svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Zonas clicables sobre cada sala */
+.zona {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 3;
+    cursor: pointer;
+    transition: fill .2s, stroke .2s;
+}
+
+.zona.hover,
+.zona.activa {
+    fill: rgba(255, 0, 0, .28);
+    stroke: var(--rojo);
+}
+
+.debug .zona {
+    stroke: var(--rojo);
+    fill: rgba(255, 0, 0, .12);
+}
+
+.linea {
+    fill: none;
+    stroke: var(--rojo);
+    stroke-width: 2.5;
+    stroke-dasharray: 7 6;
+    pointer-events: none;
+}
+
+.punto {
+    fill: var(--rojo);
+    width: 14px;
+    height: 14px;
+    transform: translate(-7px, -7px);
+    pointer-events: none;
+}
+
+/* ---------- Pastillas ---------- */
+.etiqueta {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .3em;
+    font-size: 1.65cqw;
+    /* ≈ 28px con el mapa a 1700px */
+}
+
+.etiqueta--store {
+    left: 4.12%;
+    top: 12%;
+}
+
+.etiqueta--meeting {
+    left: 30.59%;
+    top: 4%;
+}
+
+.etiqueta--antman {
+    left: 41.18%;
+    top: 13%;
+}
+
+.etiqueta--shield {
+    left: 59.41%;
+    top: 4%;
+}
+
+.etiqueta--wakanda {
+    left: 72.35%;
+    top: 13%;
+}
+
+.etiqueta--spidermission {
+    left: 8.82%;
+    top: 91.5%;
+}
+
+.etiqueta--ironman {
+    left: 35.88%;
+    top: 84%;
+}
+
+.etiqueta--thor {
+    left: 51.76%;
+    top: 91.5%;
+}
+
+.etiqueta--spiderkids {
+    left: 69.41%;
+    top: 84%;
+}
+
+.pastilla {
+    font: 700 1em/1.1 "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--negro);
+    border: 0;
+    padding: .5em 1em;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte),
+            100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+    transition: background .2s;
+}
+
+.pastilla:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: 3px;
+}
+
+.etiqueta.hover .pastilla,
+.etiqueta.activa .pastilla {
+    background: var(--rojo);
+}
+
+/* ---------- Lista para móvil ---------- */
+.lista {
+    display: none;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+
+    .etiqueta,
+    .linea,
+    .punto {
+        display: none;
+    }
+
+    .lista {
+        display: flex;
+    }
+
+    .grid-dos-img {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+.container-mm {
+    padding: 2em 20%;
+}
+
+#body-mm {
+    background-color: var(--negro);
+
+}
+
+.mm-text {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-size: 1.3em;
+    color: var(--gris-logo);
+    padding-bottom: 2em;
+}
+
+.main-title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 3em;
+    color: var(--gris-logo);
+    padding-top: 1em;
+    padding-bottom: 0.6em;
+}
+
+.red-title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 3em;
+    color: var(--rojo);
+    padding-top: 1em;
+    padding-bottom: 0.6em;
+}
+
+.grid-uno-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+    margin-top: 3em;
+}
+
+.grid-dos-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 1em;
+}
+
+.grid-tres-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 1em;
+}
+
+.grid-tres-img img,
+.grid-dos-img img,
+.grid-uno-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
