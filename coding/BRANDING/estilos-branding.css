@@ -807,6 +807,7 @@ KIRAKIRA
 
 .brand-cell .kk-logo-apilado {
     width: 40%;
+    padding: 2em;
 }
 
 .brand-cell .kk-logo-isotipo {
@@ -912,9 +913,10 @@ KIRAKIRA
     .kirakira-posters {
         width: 100%;
     }
+
     #kirakira-gif {
-    width: 100%;
-}
+        width: 100%;
+    }
 }
 
 /* Móvil */
@@ -960,7 +962,6 @@ KIRAKIRA
 
     .brand-cell .kk-logo-apilado {
         width: 50%;
-        padding: 2em;
     }
 
     .brand-cell .kk-logo-isotipo {
