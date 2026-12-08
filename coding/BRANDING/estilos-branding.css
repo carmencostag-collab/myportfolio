@@ -805,9 +805,12 @@ KIRAKIRA
     width: 70%;
 }
 
+.brand-cell .kk-logo-apilado-completo {
+    width: 30%;
+}
+
 .brand-cell .kk-logo-apilado {
     width: 40%;
-    padding: 2em;
 }
 
 .brand-cell .kk-logo-isotipo {
