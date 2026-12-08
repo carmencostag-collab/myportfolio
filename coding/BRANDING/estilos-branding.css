@@ -752,7 +752,6 @@ KIRAKIRA
     clip-path: shape(nonzero from 109.9px 10.66px, line to 112.73px 44.43px, line to 132.07px 16.61px, curve to 152.15px 28.2px with 140.22px 4.89px / 158.23px 15.3px, line to 137.72px 58.86px, line to 168.38px 44.43px, curve to 179.99px 64.53px with 181.29px 38.35px / 191.71px 56.39px, line to 152.15px 83.87px, line to 185.92px 86.69px, curve to 185.92px 109.9px with 200.14px 87.88px / 200.14px 108.71px, line to 152.15px 112.73px, line to 179.99px 132.07px, curve to 168.38px 152.15px with 191.71px 140.22px / 181.29px 158.23px, line to 137.72px 137.72px, line to 152.15px 168.38px, curve to 132.07px 179.99px with 158.23px 181.29px / 140.21px 191.71px, line to 112.73px 152.15px, line to 109.9px 185.92px, curve to 86.69px 185.92px with 108.71px 200.14px / 87.88px 200.14px, line to 83.87px 152.15px, line to 64.53px 179.99px, curve to 44.43px 168.38px with 56.38px 191.71px / 38.35px 181.29px, line to 58.86px 137.72px, line to 28.2px 152.15px, curve to 16.61px 132.07px with 15.3px 158.23px / 4.89px 140.21px, line to 44.43px 112.73px, line to 10.66px 109.9px, curve to 10.66px 86.69px with -3.56px 108.71px / -3.56px 87.88px, line to 44.43px 83.87px, line to 16.61px 64.53px, curve to 28.2px 44.43px with 4.89px 56.38px / 15.3px 38.35px, line to 58.86px 58.86px, line to 44.43px 28.2px, curve to 64.53px 16.61px with 38.35px 15.3px / 56.39px 4.89px, line to 83.87px 44.43px, line to 86.69px 10.66px, curve to 109.9px 10.66px with 87.88px -3.56px / 108.71px -3.56px, close);
 }
 
-/* Bloque de datos bajo cada figura */
 .color-meta {
     width: 150px;
     text-align: left;
@@ -825,6 +824,14 @@ KIRAKIRA
         no-repeat;
     background-size:
         100% auto;
+}
+
+#kirakira-gif {
+    display: block;
+    margin-inline: auto;
+    width: 70%;
+    margin-bottom: 4em;
+    padding: 0;
 }
 
 .kirakira-posters {
@@ -905,6 +912,9 @@ KIRAKIRA
     .kirakira-posters {
         width: 100%;
     }
+    #kirakira-gif {
+    width: 100%;
+}
 }
 
 /* Móvil */
