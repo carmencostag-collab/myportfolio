@@ -246,6 +246,11 @@ PCRAZY
     letter-spacing: 0.06em;
 }
 
+#white-bg {
+    background-color: var(--gris-fondo-color);
+    margin: 0;
+}
+
 .stamps {
     background-color: var(--gris-fondo-color);
     display: flex;
@@ -270,38 +275,37 @@ PCRAZY
 .pcrazy-stuff {
     background-color: var(--gris-fondo-color);
     display: flex;
-    flex-wrap: nowrap;
     gap: 2em;
     width: 80%;
     max-width: 100%;
-    align-items: center;
-    justify-self: center;
-    padding: 3em auto;
-    margin-bottom: 3em;
-    margin-top: 2em;
+    padding: 3em 2em;
+    margin: 2em auto 3em;
 }
 
 #pcrazy-banners {
-    display: block;
-    flex: 1 1 0;
+    flex: 2 1 0;
+    min-width: 0;
 }
 
 #pcrazy-banners img {
-    width: 80%;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1em;
 }
 
 #pcrazy-cards {
+    display: flex;
     flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 #pcrazy-cards img {
     display: block;
-    min-width: 0;
-    max-width: 50%;
     width: 100%;
     height: auto;
-    margin: 0;
-    margin-bottom: 1em;
+    margin: 0 0 1em;
 }
 
 
@@ -350,34 +354,8 @@ PCRAZY
 
     .pcrazy-stuff {
         width: 90%;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 2em 5%;
-        margin-bottom: 1em;
-    }
-
-    #pcrazy-banners img {
-        width: 100%;
-        justify-self: center;
-    }
-
-    #pcrazy-cards {
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-    }
-
-    #pcrazy-cards img {
-        width: 100%;
-        align-self: center;
-        justify-self: center;
-    }
-
-    .pcrazy-stuff {
-        margin-top: 0;
-        align-self: center;
-        justify-self: center;
+        gap: 1.5em;
+        padding: 0.5em 1.75em;
     }
 }
 
@@ -441,17 +419,18 @@ PCRAZY
         width: 100%;
     }
 
-    #pcrazy-cards img {
-        width: 100%;
-        align-self: center;
-        justify-self: center;
+    .pcrazy-stuff {
+        flex-direction: column;
+        width: 92%;
+        gap: 1.5em;
+        padding: 0em 1.25em;
+        margin: 1.5em auto 2.5em;
     }
 
-    .pcrazy-stuff {
-        align-self: center;
-        justify-self: center;
-        margin-bottom: 2em;
-        padding: 1em 2%;
+    #pcrazy-banners,
+    #pcrazy-cards {
+        flex: none;
+        width: 100%;
     }
 }
 
@@ -485,7 +464,7 @@ HEREM
 .herem-main-logo {
     display: block;
     width: 60%;
-    justify-self: center;
+    margin-inline: auto;
     padding-top: 6em;
     padding-bottom: 6em;
 }
@@ -510,7 +489,7 @@ HEREM
 
 .herem-in-white {
     display: block;
-    justify-self: center;
+    margin-inline: auto;
     width: 45%;
     margin-top: 2em;
     padding: 4em;
