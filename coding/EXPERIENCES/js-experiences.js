@@ -182,6 +182,16 @@ function initCarousel(carousel) {
     let current = 0;
     let swiped = false;
     let startX = null;
+    let visible = false; // true cuando el carrusel está en pantalla (panel abierto)
+
+    // Carga la imagen real solo cuando hace falta
+    function loadSlide(slide) {
+        const img = slide.querySelector('img');
+        if (img && img.dataset.src) {
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+        }
+    }
 
     function render() {
         slides.forEach((slide, i) => {
@@ -194,6 +204,9 @@ function initCarousel(carousel) {
 
             slide.dataset.pos = pos;
             slide.setAttribute('aria-hidden', pos !== '0');
+
+            // Solo la central y las dos laterales
+            if (visible && pos !== 'hidden') loadSlide(slide);
         });
 
         counter.textContent = `${current + 1} / ${total}`;
@@ -249,6 +262,14 @@ function initCarousel(carousel) {
 
     carousel.go = go;
     carousel.getCurrent = () => current;
+
+    // Empieza a cargar imágenes solo cuando el carrusel se hace visible
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !visible) {
+            visible = true;
+            render();
+        }
+    }, { rootMargin: '200px' }).observe(carousel);
 
     render();
 }
