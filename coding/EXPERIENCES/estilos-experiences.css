@@ -61,9 +61,16 @@
     box-sizing: border-box;
 }
 
+iframe {
+    display: block;
+    margin: 0 auto;
+}
+
 /* ---------- Mapa ---------- */
 .mapa {
     position: relative;
+    width: 100%;
+    height: auto;
     max-width: 1700px;
     margin: 0 auto;
     aspect-ratio: 1700 / 1000;
@@ -370,6 +377,7 @@
         margin-left: 1em;
         font-size: 2.3em;
     }
+
     .red-title {
         font-size: 2em;
     }
@@ -382,6 +390,12 @@
         gap: 1em;
         margin-bottom: 1em;
         padding: 0.3em;
+    }
+
+    iframe {
+        width: 100%;
+        height: auto;
+        min-height: 300px;
     }
 }
 
@@ -606,6 +620,59 @@
     :root {
         --speed: 0.01s;
     }
+}
+
+.texto-con-icono {
+    display: inline-flex;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    font-style: italic;
+    color: #3995ff;
+}
+
+.icono-shape {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 17px;
+    height: 20px;
+    background-color: #fafafa;
+    clip-path: shape(nonzero from 13.47px 8px,
+            line to 13.47px 7.43px,
+            move to 13.47px 7.43px,
+            curve to 16.47px 7.43px with 13.47px 5.14px / 16.47px 5.14px,
+            line to 16.47px 16px,
+            curve to 12.47px 20px with 16.47px 18px / 14.87px 20px,
+            line to 7.83px 20px,
+            curve to 6.38px 19.37px with 7.28px 20px / 6.75px 19.77px,
+            line to 0.43px 13.03px,
+            curve to 0px 11.93px with 0.15px 12.73px / -0.01px 12.34px,
+            curve to 0.46px 10.85px with 0.01px 11.52px / 0.17px 11.13px,
+            curve to 1.55px 10.39px with 0.75px 10.56px / 1.14px 10.4px,
+            curve to 2.65px 10.84px with 1.96px 10.39px / 2.35px 10.55px,
+            line to 4.47px 12.57px,
+            line to 4.47px 1.5px,
+            curve to 4.58px 0.93px with 4.47px 1.3px / 4.51px 1.11px,
+            curve to 4.91px 0.44px with 4.66px 0.74px / 4.77px 0.58px,
+            curve to 5.39px 0.11px with 5.05px 0.3px / 5.21px 0.19px,
+            curve to 5.97px 0px with 5.58px 0.04px / 5.77px 0px,
+            curve to 6.54px 0.11px with 6.16px -0px / 6.36px 0.04px,
+            curve to 7.03px 0.44px with 6.72px 0.19px / 6.89px 0.3px,
+            curve to 7.35px 0.93px with 7.17px 0.58px / 7.28px 0.74px,
+            curve to 7.47px 1.5px with 7.43px 1.11px / 7.47px 1.3px,
+            line to 7.47px 5.5px,
+            move to 13.47px 7.43px,
+            line to 13.47px 6.29px,
+            curve to 10.47px 6.29px with 13.47px 4px / 10.47px 4px,
+            move to 10.47px 8px,
+            line to 10.47px 6.29px,
+            move to 10.47px 6.29px,
+            line to 10.47px 5.5px,
+            curve to 7.47px 5.5px with 10.47px 3.21px / 7.47px 3.21px,
+            move to 7.47px 8px,
+            line to 7.47px 5.5px);
 }
 
 
