@@ -129,3 +129,136 @@ SALAS.forEach(s => {
     e.et.querySelector('.pastilla').addEventListener('blur', () => resaltar(s.id, false));
     e.mov.addEventListener('click', () => abrir(s));
 });
+
+const flyer = document.querySelector('.flyer');
+const inner = flyer.querySelector('.flyer__inner');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+flyer.addEventListener('click', () => {
+    if (flyer.classList.contains('is-animating')) return;
+
+    const flipped = flyer.classList.toggle('is-flipped');
+    flyer.setAttribute('aria-pressed', flipped);
+
+    if (!reduceMotion.matches) {
+        flyer.classList.add('is-animating');
+    }
+});
+
+inner.addEventListener('animationend', () => {
+    flyer.classList.remove('is-animating');
+});
+
+const buttons = [...document.querySelectorAll('.xp-nav__btn')];
+
+function setOpen(button, open) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return;
+
+    panel.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', open);
+}
+
+buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+        const wasOpen = button.getAttribute('aria-expanded') === 'true';
+
+        buttons.forEach((other) => setOpen(other, false));
+
+        if (!wasOpen) setOpen(button, true);
+    });
+});
+
+
+const carousels = [...document.querySelectorAll('.carousel')];
+let activeCarousel = null; // el último con el que se ha interactuado (para el teclado)
+
+function initCarousel(carousel) {
+    const stage = carousel.querySelector('.carousel__stage');
+    const slides = [...carousel.querySelectorAll('.slide')];
+    const counter = carousel.querySelector('.carousel__count');
+    const total = slides.length;
+
+    let current = 0;
+    let swiped = false;
+    let startX = null;
+
+    function render() {
+        slides.forEach((slide, i) => {
+            const diff = (i - current + total) % total;
+            let pos = 'hidden';
+
+            if (diff === 0) pos = '0';
+            else if (diff === 1) pos = '1';
+            else if (diff === total - 1) pos = '-1';
+
+            slide.dataset.pos = pos;
+            slide.setAttribute('aria-hidden', pos !== '0');
+        });
+
+        counter.textContent = `${current + 1} / ${total}`;
+    }
+
+    function go(index) {
+        current = (index + total) % total;
+        render();
+    }
+
+    carousel.querySelector('.carousel__btn--prev').addEventListener('click', () => go(current - 1));
+    carousel.querySelector('.carousel__btn--next').addEventListener('click', () => go(current + 1));
+
+    // Click en una foto lateral para traerla al centro
+    stage.addEventListener('click', (event) => {
+        if (swiped) {
+            swiped = false;
+            return;
+        }
+
+        const slide = event.target.closest('.slide');
+        if (!slide) return;
+
+        if (slide.dataset.pos === '1') go(current + 1);
+        if (slide.dataset.pos === '-1') go(current - 1);
+    });
+
+    // Deslizar con el dedo o el ratón
+    stage.addEventListener('pointerdown', (event) => {
+        startX = event.clientX;
+    });
+
+    stage.addEventListener('pointerup', (event) => {
+        if (startX === null) return;
+
+        const dx = event.clientX - startX;
+        startX = null;
+
+        if (Math.abs(dx) > 50) {
+            swiped = true;
+            go(current + (dx < 0 ? 1 : -1));
+        }
+    });
+
+    stage.addEventListener('dragstart', (event) => event.preventDefault());
+
+    // Teclado: lo controla el carrusel sobre el que está el ratón o el último usado
+    ['pointerenter', 'focusin', 'pointerdown'].forEach((type) => {
+        carousel.addEventListener(type, () => {
+            activeCarousel = carousel;
+        });
+    });
+
+    carousel.go = go;
+    carousel.getCurrent = () => current;
+
+    render();
+}
+
+carousels.forEach(initCarousel);
+
+document.addEventListener('keydown', (event) => {
+    const carousel = activeCarousel || carousels[0];
+    if (!carousel) return;
+
+    if (event.key === 'ArrowLeft') carousel.go(carousel.getCurrent() - 1);
+    if (event.key === 'ArrowRight') carousel.go(carousel.getCurrent() + 1);
+});

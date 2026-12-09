@@ -34,6 +34,27 @@
     --negro: #111;
     --gris-logo: #fafafa;
     --corte: 0.5em;
+    --bg: #111;
+    --flip-duration: 1.3s;
+    --ratio: 1.4;
+
+    --text: #fff;
+    --stage-height: min(40vh, 680px);
+    --slide-width: 60%;
+    --caption-space: 4rem;
+    --speed: 0.5s;
+
+    --slide-factor: 0.6;
+    --photo-ratio: 0.6667;
+    --caption-space: 4rem;
+
+    --icon-size: 30px;
+    --info-bg: linear-gradient(90deg, #636363, #303030);
+    --type-bg: linear-gradient(90deg, rgb(70 18 18 / 0.7), #c50909);
+
+    --bg: #111;
+    --text: #fafafa;
+    --accent: #ff0000;
 }
 
 * {
@@ -101,7 +122,6 @@
     align-items: center;
     gap: .3em;
     font-size: 1.65cqw;
-    /* ≈ 28px con el mapa a 1700px */
 }
 
 .etiqueta--store {
@@ -174,42 +194,12 @@
     background: var(--rojo);
 }
 
-/* ---------- Lista para móvil ---------- */
-.lista {
-    display: none;
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    gap: .5rem;
-    flex-wrap: wrap;
-    font-size: 1rem;
-}
-
-@media (max-width: 700px) {
-
-    .etiqueta,
-    .linea,
-    .punto {
-        display: none;
-    }
-
-    .lista {
-        display: flex;
-    }
-
-    .grid-dos-img {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
-}
-
 .container-mm {
     padding: 2em 20%;
+}
+
+.container-mm-2 {
+    padding: 0 20%;
 }
 
 #body-mm {
@@ -241,6 +231,32 @@
     color: var(--rojo);
     padding-top: 1em;
     padding-bottom: 0.6em;
+    line-height: 1.3em;
+}
+
+.white-subtitle {
+    font-family: "Oswald", sans-serif;
+    font-weight: 400;
+    font-size: 3em;
+    color: var(--gris-logo);
+    padding-top: 1em;
+    margin-left: 3em;
+    margin-bottom: 0.5em;
+}
+
+.icon-title {
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+    align-items: center;
+    justify-content: flex-start;
+    line-height: 3.4em;
+    margin-bottom: 1.4em;
+}
+
+.xp-icon {
+    width: 100px;
+    height: auto;
 }
 
 .grid-uno-img {
@@ -257,6 +273,15 @@
     gap: 1em;
 }
 
+.grid-dos-img-xtra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 1em;
+    max-width: 720px;
+    margin-inline: auto;
+}
+
 .grid-tres-img {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -264,10 +289,614 @@
     gap: 1em;
 }
 
+.grid-seis-img {
+    margin-top: 2em;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    gap: 1em;
+}
+
+.grid-seis-col {
+    margin-top: 2em;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em;
+}
+
 .grid-tres-img img,
 .grid-dos-img img,
-.grid-uno-img img {
+.grid-uno-img img,
+.grid-seis-img img,
+.grid-seis-col {
     display: block;
     width: 100%;
+    height: auto;
+}
+
+.grid-dos-img-xtra img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* ---------- Lista para móvil ---------- */
+.lista {
+    display: none;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+
+    .etiqueta,
+    .linea,
+    .punto {
+        display: none;
+    }
+
+    .lista {
+        display: flex;
+    }
+
+    .grid-uno-img,
+    .grid-dos-img,
+    .grid-tres-img,
+    .grid-seis-img,
+    .grid-dos-img-xtra,
+    .grid-seis-col {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .grid-uno-img {
+        margin-top: 1.5em;
+    }
+
+    .container-mm {
+        padding: 2em 5%;
+    }
+
+    .container-mm-2 {
+        padding: 0 5%;
+    }
+
+    .white-subtitle {
+        margin-left: 1em;
+        font-size: 2.3em;
+    }
+    .red-title {
+        font-size: 2em;
+    }
+
+    .xp-nav__logo {
+        width: 80px;
+    }
+
+    .xp-nav {
+        gap: 1em;
+        margin-bottom: 1em;
+        padding: 0.3em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+.flyer {
+    all: unset;
+    position: relative;
+    display: block;
+    width: min(90vw, 800px);
+    aspect-ratio: var(--ratio);
+    perspective: 1800px;
+    cursor: pointer;
+}
+
+.flyer:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 10px;
+}
+
+/* Sombra en el suelo: se aleja y se difumina cuando el flyer se levanta */
+.flyer__shadow {
+    position: absolute;
+    inset: 6% 3% -3%;
+    background: #000;
+    border-radius: 8px;
+    filter: blur(22px);
+    opacity: 0.55;
+}
+
+/* Capa que levanta e inclina el flyer, como si lo sostuvieran */
+.flyer__lift {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+}
+
+/* Capa que gira */
+.flyer__inner {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+}
+
+.flyer__face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    backface-visibility: hidden;
+    border-radius: 6px;
+}
+
+.flyer__face--back {
+    transform: rotateY(180deg);
+}
+
+/* Estado de reposo */
+.flyer.is-flipped .flyer__inner {
+    transform: rotateY(180deg);
+}
+
+/* Animación: hacia la cara interior */
+.flyer.is-animating.is-flipped .flyer__inner {
+    animation: turn-to-back var(--flip-duration) linear;
+}
+
+/* Animación: de vuelta a la cara exterior (sigue girando en el mismo sentido) */
+.flyer.is-animating:not(.is-flipped) .flyer__inner {
+    animation: turn-to-front var(--flip-duration) linear;
+}
+
+.flyer.is-animating .flyer__lift {
+    animation: lift var(--flip-duration) linear;
+}
+
+.flyer.is-animating .flyer__shadow {
+    animation: shadow var(--flip-duration) linear;
+}
+
+/* Pequeño tirón hacia atrás, giro rápido, rebote y asentamiento */
+@keyframes turn-to-back {
+    0% {
+        transform: rotateY(0deg);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+
+    14% {
+        transform: rotateY(-9deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    60% {
+        transform: rotateY(170deg);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
+    }
+
+    80% {
+        transform: rotateY(187deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+    }
+
+    92% {
+        transform: rotateY(178deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    100% {
+        transform: rotateY(180deg);
+    }
+}
+
+@keyframes turn-to-front {
+    0% {
+        transform: rotateY(180deg);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+
+    14% {
+        transform: rotateY(171deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    60% {
+        transform: rotateY(350deg);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
+    }
+
+    80% {
+        transform: rotateY(367deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+    }
+
+    92% {
+        transform: rotateY(358deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* Se levanta hacia el espectador, se inclina un poco y vuelve a la mesa */
+@keyframes lift {
+    0% {
+        transform: translateZ(0) rotateX(0) rotateZ(0) scale(1);
+        animation-timing-function: ease-out;
+    }
+
+    14% {
+        transform: translateZ(25px) rotateX(2deg) rotateZ(0.6deg) scale(1.01);
+        animation-timing-function: ease-in-out;
+    }
+
+    50% {
+        transform: translateZ(110px) rotateX(7deg) rotateZ(-1.8deg) scale(1.03);
+        animation-timing-function: ease-in-out;
+    }
+
+    78% {
+        transform: translateZ(40px) rotateX(-2deg) rotateZ(0.8deg) scale(1.01);
+        animation-timing-function: ease-in-out;
+    }
+
+    90% {
+        transform: translateZ(-6px) rotateX(0.5deg) rotateZ(-0.2deg) scale(1);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        transform: translateZ(0) rotateX(0) rotateZ(0) scale(1);
+    }
+}
+
+@keyframes shadow {
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+        animation-timing-function: ease-in-out;
+    }
+
+    50% {
+        transform: scale(1.08, 1.12) translateY(3%);
+        opacity: 0.28;
+        animation-timing-function: ease-in-out;
+    }
+
+    90% {
+        transform: scale(0.99);
+        opacity: 0.6;
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flyer.is-animating .flyer__inner,
+    .flyer.is-animating .flyer__lift,
+    .flyer.is-animating .flyer__shadow {
+        animation: none;
+    }
+
+    :root {
+        --speed: 0.01s;
+    }
+}
+
+
+.carousel {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    justify-self: center;
+}
+
+.carousel__stage {
+    position: relative;
+    height: var(--stage-height);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+/* Cada foto con su pie */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: var(--slide-width);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition:
+        transform var(--speed) ease,
+        opacity var(--speed) ease,
+        visibility var(--speed);
+}
+
+/* La foto se adapta al hueco sin deformarse ni recortarse */
+.slide img {
+    flex: none;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - var(--caption-space));
+    object-fit: contain;
+    border-radius: 3px;
+    -webkit-user-drag: none;
+}
+
+.slide figcaption {
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity var(--speed) ease;
+}
+
+/* Posiciones (las asigna el script) */
+.slide[data-pos="0"] {
+    transform: none;
+    opacity: 1;
+    z-index: 2;
+    visibility: visible;
+}
+
+.slide[data-pos="0"] img {
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+}
+
+.slide[data-pos="0"] figcaption {
+    opacity: 1;
+}
+
+.slide[data-pos="-1"],
+.slide[data-pos="1"] {
+    opacity: 0.4;
+    z-index: 1;
+    visibility: visible;
+    cursor: pointer;
+}
+
+.slide[data-pos="-1"] {
+    transform: translateX(-42%) scale(0.8);
+}
+
+.slide[data-pos="1"] {
+    transform: translateX(42%) scale(0.8);
+}
+
+.slide[data-pos="hidden"] {
+    transform: scale(0.6);
+    opacity: 0;
+    z-index: 0;
+    visibility: hidden;
+}
+
+/* Controles */
+.carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1em;
+}
+
+.carousel__count {
+    min-width: 4.5rem;
+    text-align: center;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.carousel__btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.carousel__btn:hover {
+    transform: scale(1.08);
+}
+
+.carousel__btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.carousel__btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #403d40;
+    border-left: 2px solid #403d40;
+}
+
+.carousel__btn--prev::before {
+    transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+.carousel__btn--next::before {
+    transform: translate(-70%, -50%) rotate(135deg);
+}
+
+@media (max-width: 600px) {
+    :root {
+        --slide-width: 78%;
+    }
+
+    .slide[data-pos="-1"] {
+        transform: translateX(-48%) scale(0.75);
+    }
+
+    .slide[data-pos="1"] {
+        transform: translateX(48%) scale(0.75);
+    }
+}
+
+/* Dos columnas */
+.specs {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    gap: 1em;
+    width: min(92vw, 400px);
+    margin-bottom: 1.5em;
+}
+
+.specs__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li.spec {
+    margin-bottom: 0.4em;
+}
+
+/* Etiqueta */
+.spec {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 0.5em 1em;
+    border-radius: 6px;
+    letter-spacing: 0.1em;
+    line-height: 1.15;
+    font-family: "oswald", sans-serif;
+    font-size: 1.1em;
+    color: var(--gris-logo);
+}
+
+.spec__icon {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.specs__list--info .spec {
+    background: var(--info-bg);
+}
+
+.specs__list--type .spec {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    text-align: right;
+    background: var(--type-bg);
+}
+
+.specs__list--type .spec__text {
+    flex: 1;
+}
+
+[id$="-xp"]:not(.is-open) {
+    display: none !important;
+}
+
+/* Botones */
+.xp-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3em;
+}
+
+.xp-nav__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+    width: 120px;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.xp-nav__btn:hover {
+    background: rgb(255 255 255 / 0.06);
+    transform: translateY(-2px);
+}
+
+.xp-nav__btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.xp-nav__logo {
+    width: 140px;
+    height: auto;
+    border-radius: 50%;
+    transition: box-shadow 0.2s ease;
+}
+
+.xp-nav__title {
+    text-transform: uppercase;
+    text-align: center;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 1.3em;
+    color: var(--rojo);
+    padding-bottom: 0.6em;
+}
+
+.xp-nav__btn[aria-expanded="true"] {
+    color: var(--accent);
+}
+
+.xp-nav__btn[aria-expanded="true"] .xp-nav__logo {
+    box-shadow: 0 0 0 3px var(--accent);
+}
+
+.img-alone {
+    display: block;
+    width: 100%;
+    max-width: 100%;
     height: auto;
 }
