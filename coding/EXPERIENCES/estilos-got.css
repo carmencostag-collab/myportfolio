@@ -1,0 +1,497 @@
+body {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    --black-color: rgb(15, 15, 15);
+    --white-color: #FAFAFA;
+}
+
+
+.cinzel {
+    font-family: "Cinzel", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.xp-hero {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.imagen-fondo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-encima {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.got-container {
+    margin: 0 20%;
+}
+
+h1,
+h2 {
+    font-family: "Cinzel", serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 0.4em;
+    margin-top: 0.2em;
+    color: var(--black-color);
+    font-weight: 700;
+}
+
+.got-container h2 {
+    font-size: 2em;
+    font-weight: 500;
+    margin-bottom: 0.6em;
+    background-color: var(--black-color);
+    color: var(--white-color);
+    padding: 0.2em 0;
+
+    box-shadow: 0 0 0 100vmax var(--black-color);
+    clip-path: inset(0 -100vmax);
+}
+
+h3 {
+    font-family: "Cinzel", serif;
+    font-size: 1.3em;
+    margin-bottom: 0.3em;
+}
+
+p {
+    margin-bottom: 2.4em;
+}
+
+.sigil {
+    width: 200px;
+    height: auto;
+}
+
+.escape-info {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2em;
+    margin: 3em 10% 2em;
+}
+
+.grid-uno-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+    margin-top: 3em;
+}
+
+.grid-dos-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 1em;
+}
+
+.grid-tres-img {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 1em;
+    margin-bottom: 3em;
+}
+
+.grid-uno-img img,
+.grid-dos-img img,
+.grid-tres-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.zonas {
+    position: relative;
+    margin: 3em 0;
+}
+
+.zonas_img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.zonas_cartel {
+    --r: 0.6em;
+
+    position: absolute;
+    top: 3%;
+    transform: translateX(-50%);
+    padding: 0.55em 1.4em;
+    background-color: var(--black-color);
+    color: var(--white-color);
+    font-family: "Cinzel", serif;
+    font-weight: 500;
+    font-size: clamp(0.5rem, 1.5vw, 1.05rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    -webkit-mask:
+        radial-gradient(circle at 0 0, transparent var(--r), #000 calc(var(--r) + 0.5px)),
+        radial-gradient(circle at 100% 100%, transparent var(--r), #000 calc(var(--r) + 0.5px));
+    -webkit-mask-composite: source-in;
+    mask:
+        radial-gradient(circle at 0 0, transparent var(--r), #000 calc(var(--r) + 0.5px)),
+        radial-gradient(circle at 100% 100%, transparent var(--r), #000 calc(var(--r) + 0.5px));
+    mask-composite: intersect;
+}
+
+.zonas_cartel--exhibition {
+    left: 17%;
+}
+
+.zonas_cartel--escape {
+    left: 50%;
+}
+
+.zonas_cartel--promo {
+    left: 83%;
+}
+
+.galeria-exhibition {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 1em;
+    margin: 3em 0;
+}
+
+.galeria-exhibition img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    align-self: start;
+}
+
+.galeria-exhibition img:nth-child(1) {
+    grid-column: span 9;
+    aspect-ratio: 1.46;
+}
+
+.galeria-exhibition img:nth-child(2) {
+    grid-column: span 7;
+    aspect-ratio: 1.13;
+}
+
+.galeria-exhibition img:nth-child(3) {
+    grid-column: span 4;
+    aspect-ratio: 0.65;
+}
+
+.galeria-exhibition img:nth-child(4),
+.galeria-exhibition img:nth-child(5) {
+    grid-column: span 10;
+    aspect-ratio: 1.67;
+}
+
+.galeria-exhibition img:nth-child(6) {
+    grid-column: span 8;
+    aspect-ratio: 1.1;
+}
+
+.galeria-exhibition img:nth-child(7) {
+    grid-column: span 12;
+    aspect-ratio: 1.65;
+}
+
+.galeria-promo {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 1em;
+    margin: 3em 0;
+}
+
+.galeria-promo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    align-self: start;
+}
+
+.galeria-promo img:nth-child(1),
+.galeria-promo img:nth-child(2) {
+    grid-column: span 10;
+    aspect-ratio: 1.78;
+}
+
+.galeria-promo img:nth-child(3) {
+    grid-column: span 12;
+    aspect-ratio: 1.5;
+}
+
+.galeria-promo img:nth-child(4) {
+    grid-column: span 8;
+    aspect-ratio: 1;
+}
+
+.galeria-promo img:nth-child(5) {
+    grid-column: span 8;
+    aspect-ratio: 1;
+}
+
+.galeria-promo img:nth-child(6) {
+    grid-column: span 12;
+    aspect-ratio: 1.5;
+}
+
+.merch {
+    --item-w: clamp(110px, 16vw, 190px);
+    --radius: calc(var(--item-w) * 1.7);
+    --paso: calc(360deg / 7);
+
+    margin: 3em 0;
+}
+
+.merch__escena {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(var(--item-w) * 1.9);
+    perspective: 1100px;
+}
+
+.merch__anillo {
+    --giro: 0deg;
+
+    position: relative;
+    width: var(--item-w);
+    height: calc(var(--item-w) * 1.3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--radius) * -1)) rotateX(-8deg) rotateY(var(--giro));
+    transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.merch__item {
+    --i: 0;
+    --dist: 0;
+
+    position: absolute;
+    inset: 0;
+    transform: rotateY(calc(var(--i) * var(--paso))) translateZ(var(--radius));
+    opacity: calc(1 - var(--dist) * 0.24);
+    filter: blur(calc(var(--dist) * 0.8px));
+    cursor: pointer;
+    transition: opacity 0.9s, filter 0.9s;
+}
+
+.merch__item:nth-child(1) {
+    --i: 0;
+}
+
+.merch__item:nth-child(2) {
+    --i: 1;
+}
+
+.merch__item:nth-child(3) {
+    --i: 2;
+}
+
+.merch__item:nth-child(4) {
+    --i: 3;
+}
+
+.merch__item:nth-child(5) {
+    --i: 4;
+}
+
+.merch__item:nth-child(6) {
+    --i: 5;
+}
+
+.merch__item:nth-child(7) {
+    --i: 6;
+}
+
+.merch__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 14px rgba(15, 15, 15, 0.25));
+    -webkit-user-drag: none;
+}
+
+.merch__controles {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1.5em;
+}
+
+.merch__btn {
+    width: 2.8em;
+    height: 2.8em;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--black-color);
+    color: var(--white-color);
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.merch__btn:hover {
+    transform: scale(1.1);
+}
+
+.merch__btn:focus-visible {
+    outline: 2px solid var(--black-color);
+    outline-offset: 3px;
+}
+
+#winterfell,
+#kingslanding,
+#dragonstone {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#winterfell::before,
+#kingslanding::before,
+#dragonstone::before {
+    content: "";
+    position: absolute;
+    top: 1em;
+    right: -3%;
+    z-index: -1;
+    width: 55%;
+    height: 26em;
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: contain;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+#winterfell::before   { background-image: url("../../imgs/experiences/GoT/Sigil-stark.svg"); }
+#kingslanding::before { background-image: url("../../imgs/experiences/GoT/Sigil-lannister.svg"); }
+#dragonstone::before  { background-image: url("../../imgs/experiences/GoT/Sigil-targaryen.svg"); }
+
+@media (prefers-reduced-motion: reduce) {
+
+    .merch__anillo,
+    .merch__item {
+        transition: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .got-container {
+        margin: 0 10%;
+    }
+
+    h1 {
+        font-size: 2.6em;
+    }
+
+    .escape-info {
+        margin: 3em 0 2em;
+    }
+}
+
+@media (max-width: 700px) {
+    .got-container {
+        margin: 0 5%;
+    }
+
+    h1 {
+        margin-top: 0.3em;
+        font-size: 2.3em;
+        margin-bottom: 0.6em;
+    }
+
+    h2 {
+        margin-bottom: 0.3em;
+    }
+
+    h3 {
+        margin-bottom: 0.3em;
+    }
+
+    .escape-info {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grid-uno-img,
+    .grid-dos-img,
+    .grid-tres-img {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .zonas_cartel {
+        padding: 0.5em 0.9em;
+    }
+
+    .galeria-exhibition {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-exhibition img:nth-child(n) {
+        grid-column: auto;
+        aspect-ratio: auto;
+    }
+
+    .galeria-promo {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-promo img:nth-child(n) {
+        grid-column: auto;
+        aspect-ratio: auto;
+    }
+
+    .merch {
+        --item-w: 34vw;
+        --radius: calc(var(--item-w) * 1.5);
+    }
+
+    .merch__escena {
+        perspective: 800px;
+    }
+
+    #winterfell::before,
+    #kingslanding::before,
+    #dragonstone::before {
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 22em;
+        background-position: center top;
+        opacity: 0.07;
+    }
+}
