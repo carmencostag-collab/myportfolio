@@ -1,0 +1,367 @@
+:root {
+    --morado-color: #CD83FF;
+    --morado-oscuro: #6B1FB8;
+    --azul-electrico: #254BFF;
+    --gris-fondo-color: #FAFAFA;
+    --negro-texto-color: #0a0a0a;
+    --verde-acento: #C8FF4D;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+::selection {
+    background-color: var(--azul-electrico);
+    color: var(--gris-fondo-color);
+}
+
+body {
+    margin: 0;
+    font-family: "Martian Mono", monospace;
+    font-optical-sizing: auto;
+    background-color: var(--gris-fondo-color);
+    color: var(--negro-texto-color);
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   NAV (idéntica a index.html)
+============================================================ */
+
+nav div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.7em 16% 1em;
+    background-color: var(--morado-color);
+    font-weight: bold;
+    font-size: 1.3em;
+    font-variation-settings: "wdth" 75;
+    letter-spacing: 0.03em;
+}
+
+nav div > a {
+    text-decoration: none;
+    color: var(--gris-fondo-color);
+}
+
+nav div > a[aria-current="page"] {
+    color: var(--negro-texto-color);
+}
+
+/* ============================================================
+   HERO + SELFIE ROTADA 90º + BIO
+============================================================ */
+
+.hero-content {
+    position: relative;
+    padding: 0 16% 2.5em;
+}
+
+/* Contenedor de la selfie arriba a la derecha, pequeña y rotada 90° */
+.hero-selfie-wrap {
+    position: absolute;
+    top: 0;
+    right: 16%;
+    width: min(400px, 34vw);
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-selfie-wrap img {
+    width: 134%;
+    height: 75%;
+    object-fit: cover;
+    transform: rotate(90deg);
+    transform-origin: center center;
+    position: absolute;
+    top: 12.5%;
+    left: -17%;
+    display: block;
+}
+
+.hero-texts {
+    position: relative;
+    z-index: 1;
+    padding-top: 2.2em;
+}
+
+.hero-name {
+    font-family: "Antonio", sans-serif;
+    font-optical-sizing: auto;
+    font-size: min(8em, 26vw);
+    line-height: 96%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: 0;
+    color: var(--negro-texto-color);
+}
+
+.hero-subtitle {
+    font-family: "Martian Mono", monospace;
+    font-weight: 700;
+    font-size: min(2rem, 6vw);
+    line-height: 155%;
+    font-variation-settings: "wdth" 75;
+    margin-top: 1em;
+    margin-bottom: 1.1em;
+    color: var(--negro-texto-color);
+}
+
+.hero-bio {
+    max-width: 920px;
+    font-size: 0.95rem;
+    line-height: 220%;
+    color: var(--negro-texto-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+}
+
+/* ============================================================
+   CUERPO PRINCIPAL (1 COLUMNA + TÍTULOS CON LÍNEAS)
+============================================================ */
+
+.cv-main {
+    padding: 0.5em 16% 5em;
+}
+
+.cv-section {
+    margin-bottom: 3.8em;
+}
+
+.cv-section:last-child {
+    margin-bottom: 0;
+}
+
+.cv-section-title {
+    display: block;
+    width: 100%;
+    font-family: "Martian Mono", monospace;
+    font-weight: 700;
+    font-size: min(2.4rem, 6.2vw);
+    line-height: 120%;
+    font-variation-settings: "wdth" 75;
+    color: var(--negro-texto-color);
+    background-color: transparent;
+    border-top: 2.5px solid var(--negro-texto-color);
+    border-bottom: 2.5px solid var(--negro-texto-color);
+    padding: 0.25em 0;
+    margin-bottom: 1.5em;
+}
+
+/* Filas de Experience y Education */
+.cv-entry {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.6em;
+    align-items: start;
+}
+
+.cv-entry:last-child {
+    margin-bottom: 0;
+}
+
+.cv-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.cv-years {
+    display: flex;
+    flex-direction: column;
+    font-family: "Antonio", sans-serif;
+    font-weight: 700;
+    font-size: 2.6rem;
+    line-height: 98%;
+    color: var(--negro-texto-color);
+}
+
+.cv-location {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--negro-texto-color);
+}
+
+.cv-role {
+    font-family: "Martian Mono", monospace;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 165%;
+    margin-bottom: 0.8em;
+    color: var(--negro-texto-color);
+}
+
+.cv-entry:not(:has(.cv-bullets)) .cv-role {
+    margin-bottom: 0;
+}
+
+.cv-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    font-size: 0.9rem;
+    line-height: 200%;
+    color: var(--negro-texto-color);
+}
+
+.cv-bullets li {
+    position: relative;
+    padding-left: 1.3em;
+}
+
+.cv-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--negro-texto-color);
+    font-weight: 700;
+}
+
+/* Subcategorías de Softwares (en 1 columna general, 2 listas lado a lado como el PDF) */
+.cv-softwares-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.cv-subcat {
+    font-family: "Martian Mono", monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 160%;
+    color: var(--negro-texto-color);
+    margin-bottom: 0.8em;
+}
+
+/* ============================================================
+   PIE (idéntico a index.html)
+============================================================ */
+
+.pie {
+    background-color: var(--morado-color);
+    height: 60px;
+}
+
+.texto-pie {
+    font-weight: 200;
+    text-align: center;
+    color: var(--gris-fondo-color);
+    padding: 1.5em;
+    font-size: 0.8em;
+}
+
+/* ============================================================
+   RESPONSIVE: TABLET (hasta 1024px)
+============================================================ */
+
+@media (max-width: 1024px) {
+    nav div {
+        padding: 1.2em 8% 0.9em;
+        font-size: 1.1em;
+    }
+
+    .hero-content {
+        padding: 0 8% 2em;
+    }
+
+    .hero-selfie-wrap {
+        right: 8%;
+        width: min(240px, 36vw);
+    }
+
+    .hero-bio {
+        line-height: 200%;
+    }
+
+    .cv-main {
+        padding: 0.5em 8% 4em;
+    }
+
+    .cv-entry {
+        grid-template-columns: 180px 1fr;
+        gap: 1.8rem;
+    }
+
+    .pie {
+        height: 90px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE: MÓVIL (hasta 700px)
+============================================================ */
+
+@media (max-width: 700px) {
+    nav div {
+        gap: 0.6em;
+        padding: 1em 5% 0.8em;
+        font-size: clamp(0.72rem, 3.4vw, 0.95rem);
+        letter-spacing: 0.02em;
+    }
+
+    nav div > a {
+        white-space: nowrap;
+    }
+
+    .hero-content {
+        padding: 0 6% 1.8em;
+    }
+
+    .hero-selfie-wrap {
+        right: 6%;
+        width: 145px;
+    }
+
+    .hero-texts {
+        padding-top: 1.5em;
+    }
+
+    .hero-bio {
+        font-size: 0.82rem;
+        line-height: 195%;
+    }
+
+    .cv-main {
+        padding: 0.5em 6% 3em;
+    }
+
+    .cv-entry {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .cv-years {
+        flex-direction: row;
+        gap: 0.4em;
+        font-size: 2.1rem;
+    }
+
+    .cv-bullets {
+        font-size: 0.82rem;
+        line-height: 190%;
+    }
+
+    .cv-softwares-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .pie {
+        height: auto;
+    }
+
+    .texto-pie {
+        padding: 1.2em 1em;
+    }
+}
