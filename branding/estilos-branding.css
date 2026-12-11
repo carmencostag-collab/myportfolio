@@ -352,6 +352,13 @@ PCRAZY
         padding: 10%;
     }
 
+    #pcrazy-old-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
     .pcrazy-stuff {
         width: 90%;
         gap: 1.5em;
