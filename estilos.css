@@ -83,12 +83,6 @@ nav div>a:hover {
     }
 }
 
-@media (max-width: 700px) {
-    .hero-bg-clip {
-        left: 2em;
-    }
-}
-
 .hero-name {
     font-family: "Antonio", sans-serif;
     font-optical-sizing: auto;
@@ -173,14 +167,13 @@ CARPETAS
 }
 
 .carpeta {
-    /* Medidas de artboard original*/
     --art-w: 1968;
     --art-h: 1452;
     --arriba-px: 0;
     --pestana-px: 102;
     --paso-px: 78;
     --titulo-x-px: 325;
-    --recorte-px: 0; /* px de artboard que se recortan por la izquierda (solo tablet/móvil) */
+    --recorte-px: 0;
 
     /* Derivadas: no hace falta tocarlas */
     --u: calc(100cqw / var(--art-w));
@@ -219,6 +212,9 @@ CARPETAS
     z-index: -1;
     pointer-events: none;
     bottom: calc(-1 * (var(--alto-pestana) + 6 * var(--u)));
+    /* Sombra hacia arriba: cada carpeta proyecta sombra sobre la anterior */
+    filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.125));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 .carpeta:last-of-type::before {
@@ -235,6 +231,20 @@ CARPETAS
 
 .carpeta--lima::before {
     background-image: url("../imgs/index/papel-kraft-lima-experiences.webp");
+}
+
+/* Carpeta cerrada: al pasar el ratón sube un poco, con el título, y la sombra se refuerza */
+.carpeta-cabecera {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carpeta:not(.is-open):hover::before {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.175));
+}
+
+.carpeta:not(.is-open):hover .carpeta-cabecera {
+    transform: translateY(-6px);
 }
 
 /* Posición del título dentro de pestaña (en px) */
@@ -256,7 +266,7 @@ CARPETAS
     width: 100%;
     height: var(--alto-pestana);
     box-sizing: border-box;
-    padding: 0 0 0 calc((var(--titulo-x-px) - var(--recorte-px)) * var(--u));
+    padding: 0 0 calc(22 * var(--u)) calc((var(--titulo-x-px) - var(--recorte-px)) * var(--u));
     border: 0;
     background: transparent;
     cursor: pointer;
@@ -276,6 +286,24 @@ CARPETAS
     white-space: nowrap;
     line-height: 1.2;
     color: var(--negro-texto-color, #0a0a0a);
+}
+
+/* Flecha indicadora: apunta abajo si está cerrada y arriba si está abierta */
+.carpeta-titulo::after {
+    content: "";
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0 0.2em 0.8em;
+    border-right: 0.13em solid currentColor;
+    border-bottom: 0.13em solid currentColor;
+    vertical-align: middle;
+    transform: rotate(45deg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carpeta.is-open .carpeta-titulo::after {
+    transform: translateY(0.1em) rotate(-135deg);
 }
 
 .carpeta-cuerpo {
@@ -308,7 +336,6 @@ CARPETAS
     transition: opacity 0.35s ease 0.25s, visibility 0s;
 }
 
-/* Cuadrícula 2x2 que se adapta al alto disponible */
 .grid-4 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -490,14 +517,6 @@ TABLET Y MÓVIL
     }
 }
 
-
-/* ============================================================
-RESPONSIVE: TABLET (hasta 1024px)
-Las solapas se mantienen legibles recortando el fondo de las
-carpetas por los lados (--recorte-px y --ancho-visible-px) y
-por abajo (--alto-cont). Si una solapa se ve cortada o sobra
-espacio, ajusta esas variables.
-============================================================ */
 @media (max-width: 1024px) {
 
     nav div {
@@ -579,13 +598,60 @@ RESPONSIVE: MÓVIL (hasta 700px)
         white-space: nowrap;
     }
 
+    .hero-content {
+        display: grid;
+        margin-top: 0;
+        padding: 0;
+    }
+
     .hero-texts {
-        padding: 1em 6% 0;
+        display: contents;
+    }
+
+    .hero-bg-clip {
+        position: relative;
+        inset: auto;
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .hero-bg-clip img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero-name,
+    .hero-subtitle,
+    .hero-bio {
+        grid-column: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-name {
+        grid-row: 1;
+        padding: 1rem 6% 0;
+    }
+
+    .hero-subtitle {
+        grid-row: 2;
+        padding: 0 6%;
+    }
+
+    .hero-bio {
+        grid-row: 3;
+        padding: 0 6%;
     }
 
     .reveal-text {
         font-size: 0.8rem;
         line-height: 200%;
+        margin-top: 1em;
     }
 
     #title-explore {
@@ -606,6 +672,10 @@ RESPONSIVE: MÓVIL (hasta 700px)
         padding: 5cqw 6%;
     }
 
+    .illustration {
+        margin-left: -1em;
+    }
+
     .grid-4 {
         gap: 4cqw;
     }
@@ -614,7 +684,6 @@ RESPONSIVE: MÓVIL (hasta 700px)
         font-size: 0.68rem;
     }
 
-    /* Ilustraciones: una columna, dos visibles a la vez y luego scroll */
     .galeria {
         display: flex;
         flex-direction: column;
@@ -639,5 +708,13 @@ RESPONSIVE: MÓVIL (hasta 700px)
 
     .texto-pie {
         padding: 1.2em 1em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carpeta::before,
+    .carpeta-cabecera,
+    .carpeta-titulo::after {
+        transition: none;
     }
 }
