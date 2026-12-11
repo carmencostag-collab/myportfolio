@@ -52,7 +52,7 @@ p {
 }
 
 .intro {
-    padding: 3em 20% 1em;
+    padding: 0em 20% 1em;
     background: var(--black-color) url("../../imgs/experiences/HotD/HOTD-FONDO-BRASAS.webp") center / cover no-repeat;
     color: var(--white-color);
     font-size: 1.2em;
