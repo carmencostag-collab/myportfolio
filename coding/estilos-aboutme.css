@@ -5,6 +5,12 @@
     --gris-fondo-color: #FAFAFA;
     --negro-texto-color: #0a0a0a;
     --verde-acento: #C8FF4D;
+
+    /* Maqueta del PDF: columna izquierda (selfie, títulos, fechas) + columna derecha */
+    --lateral: 20%;                            /* márgenes laterales de toda la página */
+    --col-izq: 30%;                            /* ancho de la columna izquierda */
+    --sangria: clamp(0.9rem, 2.2vw, 2rem);     /* sangría del texto respecto a su línea */
+    --gutter: clamp(1rem, 2.4vw, 2.5rem);      /* separación entre columna izquierda y derecha */
 }
 
 * {
@@ -52,117 +58,139 @@ nav div > a[aria-current="page"] {
     color: var(--negro-texto-color);
 }
 
-/* ============================================================
-   HERO + SELFIE ROTADA 90º + BIO
-============================================================ */
-
 .hero-content {
-    position: relative;
-    padding: 0 16% 2.5em;
-}
-
-/* Contenedor de la selfie arriba a la derecha, pequeña y rotada 90° */
-.hero-selfie-wrap {
-    position: absolute;
-    top: 0;
-    right: 16%;
-    width: min(400px, 34vw);
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.hero-selfie-wrap img {
-    width: 134%;
-    height: 75%;
-    object-fit: cover;
-    transform: rotate(90deg);
-    transform-origin: center center;
-    position: absolute;
-    top: 12.5%;
-    left: -17%;
-    display: block;
+    display: grid;
+    grid-template-columns: var(--col-izq) auto 1fr;
+    align-items: start;
+    padding: 2rem var(--lateral) 0;
 }
 
 .hero-texts {
+    display: contents;
+}
+
+.hero-selfie-wrap {
     position: relative;
-    z-index: 1;
-    padding-top: 2.2em;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    container-type: size;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-selfie-wrap img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    max-width: none;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(90deg);
+    display: block;
 }
 
 .hero-name {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 var(--gutter) 0;
+    margin-top: -0.17em;
     font-family: "Antonio", sans-serif;
     font-optical-sizing: auto;
-    font-size: min(8em, 26vw);
+    font-size: clamp(3rem, 5.5vw, 8rem);
     line-height: 96%;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 0;
-    padding: 0;
     color: var(--negro-texto-color);
 }
 
 .hero-subtitle {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0 0 0 var(--gutter);
+    margin-top: -0.2em; /* ídem: la parte superior de las letras queda a ras de la selfie */
+    text-align: right;
     font-family: "Martian Mono", monospace;
     font-weight: 700;
-    font-size: min(2rem, 6vw);
-    line-height: 155%;
+    font-size: clamp(0.8rem, 1.6vw, 1.35rem);
+    line-height: 115%;
     font-variation-settings: "wdth" 75;
-    margin-top: 1em;
-    margin-bottom: 1.1em;
     color: var(--negro-texto-color);
+}
+
+/* Si el navegador lo soporta, se recorta el hueco superior del texto con precisión
+   y se anulan los márgenes negativos de arriba */
+@supports (text-box: trim-start cap alphabetic) {
+    .hero-name,
+    .hero-subtitle {
+        text-box: trim-start cap alphabetic;
+        margin-top: 0;
+    }
 }
 
 .hero-bio {
-    max-width: 920px;
-    font-size: 0.95rem;
-    line-height: 220%;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    padding: 0.9rem 0 0 var(--gutter);
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    line-height: 160%;
     color: var(--negro-texto-color);
     display: flex;
     flex-direction: column;
-    gap: 1.4em;
+    gap: 0.8em;
 }
 
 /* ============================================================
-   CUERPO PRINCIPAL (1 COLUMNA + TÍTULOS CON LÍNEAS)
+   CUERPO PRINCIPAL
+   Cada sección: título en la columna izquierda (con líneas desde el
+   borde de la página) y filas con fechas a la izquierda y detalle a la derecha.
 ============================================================ */
 
 .cv-main {
-    padding: 0.5em 16% 5em;
+    padding: 2.5rem var(--lateral) 0;
 }
 
 .cv-section {
-    margin-bottom: 3.8em;
+    margin-bottom: 3rem;
 }
 
-.cv-section:last-child {
+.cv-section:last-of-type {
     margin-bottom: 0;
 }
 
 .cv-section-title {
     display: block;
-    width: 100%;
-    font-family: "Martian Mono", monospace;
+    width: var(--col-izq);
+    /* Sin recorte de texto (navegadores antiguos): el padding inferior compensa el hueco
+       que la fuente deja por debajo de la línea base para que el aire arriba y abajo se vea igual */
+    padding: 0.1em 0 0.25em var(--sangria);
+    margin-bottom: 2rem;
+    font-family: "Antonio", sans-serif;
     font-weight: 700;
-    font-size: min(2.4rem, 6.2vw);
-    line-height: 120%;
-    font-variation-settings: "wdth" 75;
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    line-height: 100%;
+    letter-spacing: -0.01em;
     color: var(--negro-texto-color);
-    background-color: transparent;
-    border-top: 2.5px solid var(--negro-texto-color);
-    border-bottom: 2.5px solid var(--negro-texto-color);
-    padding: 0.25em 0;
-    margin-bottom: 1.5em;
+    border-top: 0.1em solid var(--negro-texto-color);
+    border-bottom: 0.1em solid var(--negro-texto-color);
+}
+
+/* Si el navegador lo soporta, se recorta el texto a la altura de las mayúsculas
+   y el padding igual arriba y abajo da la misma distancia exacta a las dos líneas */
+@supports (text-box: trim-both cap alphabetic) {
+    .cv-section-title {
+        text-box: trim-both cap alphabetic;
+        padding: 0.3em 0 0.3em var(--sangria);
+    }
 }
 
 /* Filas de Experience y Education */
 .cv-entry {
     display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 2.5rem;
-    margin-bottom: 2.6em;
+    grid-template-columns: var(--col-izq) 1fr;
     align-items: start;
+    margin-bottom: 1.8rem;
 }
 
 .cv-entry:last-child {
@@ -172,31 +200,43 @@ nav div > a[aria-current="page"] {
 .cv-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.4em;
+    gap: 0.3em;
+    padding-left: var(--sangria);
 }
 
 .cv-years {
     display: flex;
-    flex-direction: column;
-    font-family: "Antonio", sans-serif;
+    flex-wrap: wrap;
+    font-family: "Martian Mono", monospace;
     font-weight: 700;
-    font-size: 2.6rem;
-    line-height: 98%;
+    font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+    line-height: 140%;
     color: var(--negro-texto-color);
 }
 
+/* "2024 - 2026" a partir de los dos <span> del HTML */
+.cv-years span + span::before {
+    content: "\00a0-\00a0";
+}
+
 .cv-location {
-    font-size: 0.85rem;
-    line-height: 1.5;
+    font-weight: 300;
+    font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+    line-height: 150%;
     color: var(--negro-texto-color);
+    opacity: 0.55;
+}
+
+.cv-details {
+    padding: 0 0 0 var(--gutter);
 }
 
 .cv-role {
     font-family: "Martian Mono", monospace;
     font-weight: 700;
-    font-size: 1.02rem;
-    line-height: 165%;
-    margin-bottom: 0.8em;
+    font-size: clamp(0.95rem, 1.85vw, 1.2rem);
+    line-height: 130%;
+    margin-bottom: 0.7em;
     color: var(--negro-texto-color);
 }
 
@@ -208,15 +248,15 @@ nav div > a[aria-current="page"] {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.75em;
-    font-size: 0.9rem;
-    line-height: 200%;
+    gap: 0.55em;
+    font-size: clamp(0.78rem, 1.45vw, 0.95rem);
+    line-height: 155%;
     color: var(--negro-texto-color);
 }
 
 .cv-bullets li {
     position: relative;
-    padding-left: 1.3em;
+    padding-left: 1.1em;
 }
 
 .cv-bullets li::before {
@@ -228,20 +268,69 @@ nav div > a[aria-current="page"] {
     font-weight: 700;
 }
 
-/* Subcategorías de Softwares (en 1 columna general, 2 listas lado a lado como el PDF) */
+/* Listas sueltas (MORE y MILESTONES): van en la columna derecha */
+.cv-section > .cv-bullets {
+    margin-left: var(--col-izq);
+    padding: 0 0 0 var(--gutter);
+}
+
+/* SOFTWARES: subcategoría a la izquierda y lista en 2 columnas a la derecha */
 .cv-softwares-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.cv-softwares-grid > div {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: var(--col-izq) 1fr;
+    align-items: start;
 }
 
 .cv-subcat {
+    padding-left: var(--sangria);
     font-family: "Martian Mono", monospace;
     font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 160%;
+    font-size: clamp(0.9rem, 1.85vw, 1.15rem);
+    line-height: 140%;
     color: var(--negro-texto-color);
-    margin-bottom: 0.8em;
+}
+
+.cv-softwares-grid .cv-bullets {
+    display: block;
+    columns: 2;
+    column-gap: 2rem;
+    padding: 0 0 0 var(--gutter);
+}
+
+.cv-softwares-grid .cv-bullets li {
+    margin-bottom: 0.55em;
+    break-inside: avoid;
+}
+
+/* Trozo de la selfie al final de la página, como en el PDF: misma imagen del hero,
+   rotada, mostrando su parte superior y pegada al pie */
+.cv-selfie-pie {
+    position: relative;
+    width: var(--col-izq);
+    aspect-ratio: 313 / 95;
+    margin-top: 3rem;
+    container-type: size;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cv-selfie-pie img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    max-width: none;
+    object-fit: cover;
+    object-position: 0 50%; /* tras girar 90°, el lado izquierdo de la foto queda arriba */
+    transform: translate(-50%, -50%) rotate(90deg);
+    display: block;
 }
 
 /* ============================================================
@@ -266,31 +355,14 @@ nav div > a[aria-current="page"] {
 ============================================================ */
 
 @media (max-width: 1024px) {
+    :root {
+        --lateral: 8%;
+        --col-izq: 32%;
+    }
+
     nav div {
         padding: 1.2em 8% 0.9em;
         font-size: 1.1em;
-    }
-
-    .hero-content {
-        padding: 0 8% 2em;
-    }
-
-    .hero-selfie-wrap {
-        right: 8%;
-        width: min(240px, 36vw);
-    }
-
-    .hero-bio {
-        line-height: 200%;
-    }
-
-    .cv-main {
-        padding: 0.5em 8% 4em;
-    }
-
-    .cv-entry {
-        grid-template-columns: 180px 1fr;
-        gap: 1.8rem;
     }
 
     .pie {
@@ -300,9 +372,17 @@ nav div > a[aria-current="page"] {
 
 /* ============================================================
    RESPONSIVE: MÓVIL (hasta 700px)
+   El hero conserva selfie a la izquierda y nombre a la derecha;
+   las secciones pasan a una columna.
 ============================================================ */
 
 @media (max-width: 700px) {
+    :root {
+        --lateral: 6%;
+        --col-izq: 38%;
+        --gutter: 0.75rem;
+    }
+
     nav div {
         gap: 0.6em;
         padding: 1em 5% 0.8em;
@@ -315,46 +395,62 @@ nav div > a[aria-current="page"] {
     }
 
     .hero-content {
-        padding: 0 6% 1.8em;
+        grid-template-columns: var(--col-izq) 1fr;
+        padding-top: 1.25rem;
     }
 
-    .hero-selfie-wrap {
-        right: 6%;
-        width: 145px;
+    .hero-name {
+        font-size: 15vw;
     }
 
-    .hero-texts {
-        padding-top: 1.5em;
+    .hero-subtitle {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 0.6rem 0 0 var(--gutter);
+        text-align: left;
+        font-size: clamp(0.7rem, 3.6vw, 1rem);
     }
 
     .hero-bio {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        padding: 1.2rem 0 0;
         font-size: 0.82rem;
-        line-height: 195%;
     }
 
     .cv-main {
-        padding: 0.5em 6% 3em;
+        padding-top: 2rem;
     }
 
-    .cv-entry {
+    .cv-section-title {
+        width: 100%;
+    }
+
+    .cv-entry,
+    .cv-softwares-grid > div {
         grid-template-columns: 1fr;
         gap: 0.6rem;
     }
 
     .cv-years {
-        flex-direction: row;
-        gap: 0.4em;
-        font-size: 2.1rem;
+        font-size: 0.8rem;
+    }
+
+    .cv-details {
+        padding: 0;
     }
 
     .cv-bullets {
         font-size: 0.82rem;
-        line-height: 190%;
     }
 
-    .cv-softwares-grid {
-        grid-template-columns: 1fr;
-        gap: 1.8rem;
+    .cv-section > .cv-bullets {
+        margin-left: 0;
+        padding: 0;
+    }
+
+    .cv-softwares-grid .cv-bullets {
+        padding: 0;
     }
 
     .pie {

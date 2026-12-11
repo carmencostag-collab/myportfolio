@@ -199,7 +199,9 @@ iframe {
 }
 
 .etiqueta.hover .pastilla,
-.etiqueta.activa .pastilla {
+.etiqueta.activa .pastilla,
+.lista .pastilla.hover,
+.lista .pastilla.activa {
     background: var(--rojo);
 }
 
@@ -351,6 +353,25 @@ iframe {
 
     .lista {
         display: flex;
+        gap: .4rem;
+        margin: .75rem 0 0;
+        padding: .5rem 5%;
+        font-size: .7rem;
+    }
+
+    .lista .pastilla {
+        padding: .45em .8em;
+        letter-spacing: .04em;
+    }
+
+    .lista li {
+        transition: filter .2s;
+    }
+
+    /* drop-shadow en el li: el clip-path de la pastilla recortaría un box-shadow */
+    .lista li:hover,
+    .lista li:focus-within {
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, .55));
     }
 
     .grid-uno-img,
@@ -382,16 +403,6 @@ iframe {
 
     .red-title {
         font-size: 2em;
-    }
-
-    .xp-nav__logo {
-        width: 80px;
-    }
-
-    .xp-nav {
-        gap: 1em;
-        margin-bottom: 1em;
-        padding: 0.3em;
     }
 
     iframe {
@@ -968,4 +979,41 @@ li.spec {
     width: 100%;
     max-width: 100%;
     height: auto;
+}
+
+/* Glow al pasar el ratón por los iconos */
+.xp-nav__btn:hover .xp-nav__logo {
+    box-shadow: 0 0 12px rgba(255, 255, 255, .5);
+}
+
+.xp-nav__btn[aria-expanded="true"]:hover .xp-nav__logo {
+    box-shadow: 0 0 0 3px var(--accent), 0 0 12px rgba(255, 255, 255, .5);
+}
+
+/* Botones de salas en móvil: 3 + 2 en dos filas.
+   Va al final del archivo para ganar a los estilos base de .xp-nav */
+@media (max-width: 700px) {
+    .xp-nav {
+        gap: .25em;
+        margin-bottom: .5em;
+        padding: 0;
+    }
+
+    .xp-nav__btn {
+        width: calc(33.333% - .25em);
+        max-width: 110px;
+        gap: .4em;
+        padding: 6px 2px;
+    }
+
+    .xp-nav__logo {
+        width: 100%;
+        max-width: 72px;
+    }
+
+    .xp-nav__title {
+        font-size: .85em;
+        padding-bottom: 0;
+        white-space: nowrap;
+    }
 }

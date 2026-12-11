@@ -396,9 +396,37 @@ p {
     pointer-events: none;
 }
 
-#winterfell::before   { background-image: url("../../imgs/experiences/GoT/Sigil-stark.svg"); }
-#kingslanding::before { background-image: url("../../imgs/experiences/GoT/Sigil-lannister.svg"); }
-#dragonstone::before  { background-image: url("../../imgs/experiences/GoT/Sigil-targaryen.svg"); }
+#winterfell::before {
+    background-image: url("../../imgs/experiences/GoT/Sigil-stark.svg");
+}
+
+#kingslanding::before {
+    background-image: url("../../imgs/experiences/GoT/Sigil-lannister.svg");
+}
+
+#dragonstone::before {
+    background-image: url("../../imgs/experiences/GoT/Sigil-targaryen.svg");
+}
+
+/* ============================================================
+PIE
+============================================================ */
+.pie {
+    background-color: var(--morado-color);
+    height: 60px;
+}
+
+.texto-pie {
+    font-family: "Martian Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    justify-self: center;
+    text-align: center;
+    color: var(--gris-fondo-color);
+    padding: 1.5em;
+    font-size: 0.8em;
+    margin: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -419,6 +447,11 @@ p {
 
     .escape-info {
         margin: 3em 0 2em;
+    }
+
+    .pie {
+        background-color: var(--morado-color);
+        height: 90px;
     }
 }
 
@@ -493,5 +526,13 @@ p {
         height: 22em;
         background-position: center top;
         opacity: 0.07;
+    }
+
+    .pie {
+        height: auto;
+    }
+
+    .texto-pie {
+        padding: 1.2em 1em;
     }
 }

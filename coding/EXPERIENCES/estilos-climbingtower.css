@@ -7,7 +7,7 @@ PIE
 }
 
 .texto-pie {
-    font-family: "Oswald", sans-serif;
+    font-family: "Martian Mono", monospace;
     font-optical-sizing: auto;
     font-weight: 200;
     justify-self: center;
@@ -15,6 +15,7 @@ PIE
     color: var(--gris-fondo-color);
     padding: 1.5em;
     font-size: 0.8em;
+    margin: 0;
 }
 
 /* ============================================================
@@ -48,6 +49,7 @@ nav div>a:hover {
     --black-color: rgb(15, 15, 15);
     --white-color: #FAFAFA;
     --azul-color: #4764d0;
+    --azul-electrico: #254BFF;
     --amarillo-color: #ffe27a;
     --rojo-color: #d62828;
     --morado-color: #CD83FF;
@@ -236,7 +238,7 @@ strong {
 }
 
 .carrusel__slide {
-    flex: 0 0 42%;
+    flex: 0 0 46.2%;
     scroll-snap-align: start;
 }
 
@@ -246,7 +248,7 @@ strong {
 }
 
 .carrusel--fotos .carrusel__slide {
-    flex-basis: 30%;
+    flex-basis: 33%;
 }
 
 /* Icono que indica que se puede arrastrar */
@@ -331,12 +333,15 @@ strong {
 .graffiti {
     position: relative;
     margin: 2em 0 0;
+    overflow: hidden;
+    /* recorta lo que se salga de la pantalla */
 }
 
+/* display: block elimina el hueco bajo la imagen (línea de base) que la separaba del footer */
 .graffiti img {
+    display: block;
     width: 100%;
-    max-width: 100%;
-    overflow: hidden;
+    max-width: none;
 }
 
 .graffiti .nota {
@@ -398,9 +403,9 @@ FLECHA PARA SUBIR
     width: 100%;
     background-image:
         url(../../imgs/experiences/SpiderTower/SPIDEY-BG-TOP.webp);
-        background-position: center top;
-        background-repeat: no-repeat;
-        background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
 }
 
 @keyframes mostrar-flecha {
@@ -434,11 +439,11 @@ FLECHA PARA SUBIR
     }
 
     .carrusel__slide {
-        flex-basis: 55%;
+        flex-basis: 60.5%;
     }
 
     .carrusel--fotos .carrusel__slide {
-        flex-basis: 42%;
+        flex-basis: 46.2%;
     }
 
     .concepto img {
@@ -454,12 +459,6 @@ FLECHA PARA SUBIR
         right: 60px;
         bottom: 120px;
     }
-
-.graffiti img {
-    width: 120%;
-    max-width: 100%;
-    overflow: hidden;
-}
 }
 
 /* ---------- Móvil ---------- */
@@ -489,11 +488,11 @@ FLECHA PARA SUBIR
     }
 
     .carrusel__slide {
-        flex-basis: 78%;
+        flex-basis: 85.8%;
     }
 
     .carrusel--fotos .carrusel__slide {
-        flex-basis: 62%;
+        flex-basis: 68.2%;
     }
 
     .resultado {
@@ -509,21 +508,25 @@ FLECHA PARA SUBIR
         margin-top: 0;
     }
 
-    .graffiti .nota {
-        position: static;
-        margin: 1em auto 0;
+    /* La nota va arriba y la imagen queda pegada al footer, alineada a la izquierda */
+    .graffiti {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 0;
     }
 
-    .graffiti {
-    position: relative;
-    margin: 0 0;
-}
+    .graffiti .nota {
+        position: static;
+        order: -1;
+        margin: 1em auto;
+    }
 
-.graffiti img {
-     width: 170%;
-    max-width: 170%;
-    overflow: hidden;
-}
+    /* Más grande que la pantalla: lo que sobra por la derecha se recorta */
+    .graffiti img {
+        flex: none;
+        width: 200%;
+    }
 
     nav div {
         gap: 0.6em;

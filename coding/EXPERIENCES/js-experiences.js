@@ -108,13 +108,19 @@ let activa = null;
 function resaltar(id, on) {
     el[id].poly.classList.toggle('hover', on);
     el[id].et.classList.toggle('hover', on);
+    el[id].mov.classList.toggle('hover', on);
 }
 
 function abrir(s) {
-    if (activa) { el[activa].poly.classList.remove('activa'); el[activa].et.classList.remove('activa'); }
+    if (activa) {
+        el[activa].poly.classList.remove('activa');
+        el[activa].et.classList.remove('activa');
+        el[activa].mov.classList.remove('activa');
+    }
     activa = s.id;
     el[s.id].poly.classList.add('activa');
     el[s.id].et.classList.add('activa');
+    el[s.id].mov.classList.add('activa');
 }
 
 SALAS.forEach(s => {
@@ -128,6 +134,8 @@ SALAS.forEach(s => {
     e.et.querySelector('.pastilla').addEventListener('focus', () => resaltar(s.id, true));
     e.et.querySelector('.pastilla').addEventListener('blur', () => resaltar(s.id, false));
     e.mov.addEventListener('click', () => abrir(s));
+    e.mov.addEventListener('mouseenter', () => resaltar(s.id, true));
+    e.mov.addEventListener('mouseleave', () => resaltar(s.id, false));
 });
 
 const flyer = document.querySelector('.flyer');

@@ -270,6 +270,26 @@ p {
     object-fit: cover;
 }
 
+/* ============================================================
+PIE
+============================================================ */
+.pie {
+    background-color: var(--morado-color);
+    height: 60px;
+}
+
+.texto-pie {
+    font-family: "Martian Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    justify-self: center;
+    text-align: center;
+    color: var(--gris-fondo-color);
+    padding: 1.5em;
+    font-size: 0.8em;
+    margin: 0;
+}
+
 /* ---------- Tablet ---------- */
 
 @media (max-width: 1024px) {
@@ -284,6 +304,11 @@ p {
 
     .texto {
         padding: 2em 5%;
+    }
+
+    .pie {
+        background-color: var(--morado-color);
+        height: 90px;
     }
 }
 
@@ -335,5 +360,13 @@ p {
 
     .sellos {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pie {
+        height: auto;
+    }
+
+    .texto-pie {
+        padding: 1.2em 1em;
     }
 }
