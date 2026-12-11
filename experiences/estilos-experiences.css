@@ -422,7 +422,7 @@ iframe {
     all: unset;
     position: relative;
     display: block;
-    width: min(90vw, 800px);
+    width: 80%;
     aspect-ratio: var(--ratio);
     perspective: 1800px;
     cursor: pointer;
@@ -633,6 +633,12 @@ iframe {
     :root {
         --speed: 0.01s;
     }
+}
+
+@media (max-width: 1600px) {
+    .flyer {
+    width: 100%;
+}
 }
 
 .texto-con-icono {
@@ -993,8 +999,6 @@ li.spec {
     box-shadow: 0 0 0 3px var(--accent), 0 0 12px rgba(255, 255, 255, .5);
 }
 
-/* Botones de salas en móvil: 3 + 2 en dos filas.
-   Va al final del archivo para ganar a los estilos base de .xp-nav */
 @media (max-width: 700px) {
     .xp-nav {
         gap: .25em;
