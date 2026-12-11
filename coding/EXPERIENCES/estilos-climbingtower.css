@@ -87,6 +87,13 @@ strong {
     height: auto;
 }
 
+iframe {
+    width: 100%;
+    aspect-ratio: 1700 / 1000;
+    display: block;
+    margin: 0 auto;
+}
+
 /* ---------- Contenedor y títulos ---------- */
 
 .torre {
@@ -545,5 +552,12 @@ FLECHA PARA SUBIR
 
     .texto-pie {
         padding: 1.2em 1em;
+    }
+
+
+    iframe {
+        width: 100%;
+        height: auto;
+        min-height: 300px;
     }
 }
