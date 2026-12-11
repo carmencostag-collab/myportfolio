@@ -58,12 +58,6 @@ nav div > a[aria-current="page"] {
     color: var(--negro-texto-color);
 }
 
-/* ============================================================
-   HERO: selfie a la izquierda, nombre + subtítulo + bio a la derecha
-   .hero-texts desaparece del layout (display: contents) para que
-   sus hijos sean celdas de la cuadrícula del hero.
-============================================================ */
-
 .hero-content {
     display: grid;
     grid-template-columns: var(--col-izq) auto 1fr;
@@ -75,8 +69,6 @@ nav div > a[aria-current="page"] {
     display: contents;
 }
 
-/* Selfie rotada 90°. Ocupa el alto del nombre + la bio (container-type: size evita
-   que la propia imagen agrande la fila) y la foto se recorta con object-fit: cover. */
 .hero-selfie-wrap {
     position: relative;
     grid-column: 1;
@@ -127,8 +119,6 @@ nav div > a[aria-current="page"] {
     color: var(--negro-texto-color);
 }
 
-/* Si el navegador lo soporta, se recorta el hueco superior del texto con precisión
-   y se anulan los márgenes negativos de arriba */
 @supports (text-box: trim-start cap alphabetic) {
     .hero-name,
     .hero-subtitle {
@@ -148,11 +138,6 @@ nav div > a[aria-current="page"] {
     flex-direction: column;
     gap: 0.8em;
 }
-
-/* ============================================================
-   FORMULARIO DE CONTACTO
-   Título con líneas en la columna izquierda; formulario en la derecha
-============================================================ */
 
 .cv-main {
     padding: 2.5rem var(--lateral) 0;
@@ -322,6 +307,73 @@ nav div > a[aria-current="page"] {
     object-position: 0 50%;
     transform: translate(-50%, -50%) rotate(90deg);
     display: block;
+}
+
+/* ============================================================
+FLECHA PARA SUBIR
+============================================================ */
+
+.subir-arriba {
+    position: fixed;
+    right: 60px;
+    bottom: 100px;
+    z-index: 100;
+    width: 60px;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg width='85' height='85' viewBox='0 0 85 85' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 2.5V0H0V2.5H2.5ZM82.5 2.5H85V0H82.5V2.5ZM82.5 82.5V85H85V82.5H82.5ZM2.5 82.5H0V85H2.5V82.5ZM56.2878 64.2678C57.2641 65.2441 58.847 65.2441 59.8233 64.2678C60.7996 63.2915 60.7996 61.7085 59.8233 60.7322L58.0556 62.5L56.2878 64.2678ZM42.5 46.9444L44.2678 45.1767C43.7989 44.7078 43.163 44.4444 42.5 44.4444C41.837 44.4444 41.2011 44.7078 40.7322 45.1767L42.5 46.9444ZM25.1767 60.7322C24.2004 61.7085 24.2004 63.2915 25.1767 64.2678C26.153 65.2441 27.7359 65.2441 28.7122 64.2678L26.9444 62.5L25.1767 60.7322ZM56.2878 37.6011C57.2641 38.5774 58.847 38.5774 59.8233 37.6011C60.7996 36.6248 60.7996 35.0419 59.8233 34.0656L58.0556 35.8333L56.2878 37.6011ZM42.5 20.2778L44.2678 18.51C43.2915 17.5337 41.7085 17.5337 40.7322 18.51L42.5 20.2778ZM25.1767 34.0656C24.2004 35.0419 24.2004 36.6248 25.1767 37.6011C26.153 38.5774 27.7359 38.5774 28.7122 37.6011L26.9444 35.8333L25.1767 34.0656ZM2.5 5.16667H5H2.5ZM5.16667 2.5V0V2.5ZM79.8333 2.5V5V2.5ZM82.5 5.16667H85H82.5ZM82.5 79.8333H85H82.5ZM79.8333 82.5V85V82.5ZM5.16667 82.5V85V82.5ZM2.5 2.5V5H82.5V2.5V0H2.5V2.5ZM82.5 2.5H80V82.5H82.5H85V2.5H82.5ZM82.5 82.5V80H2.5V82.5V85H82.5V82.5ZM2.5 82.5H5V2.5H2.5H0V82.5H2.5ZM58.0556 62.5L59.8233 60.7322L44.2678 45.1767L42.5 46.9444L40.7322 48.7122L56.2878 64.2678L58.0556 62.5ZM42.5 46.9444L40.7322 45.1767L25.1767 60.7322L26.9444 62.5L28.7122 64.2678L44.2678 48.7122L42.5 46.9444ZM58.0556 35.8333L59.8233 34.0656L44.2678 18.51L42.5 20.2778L40.7322 22.0455L56.2878 37.6011L58.0556 35.8333ZM42.5 20.2778L40.7322 18.51L25.1767 34.0656L26.9444 35.8333L28.7122 37.6011L44.2678 22.0455L42.5 20.2778ZM2.5 79.8333H5V5.16667H2.5H0V79.8333H2.5ZM2.5 5.16667H5C5 5.12246 5.01756 5.08007 5.04882 5.04882L3.28105 3.28105L1.51328 1.51328C0.544344 2.48222 0 3.79638 0 5.16667H2.5ZM3.28105 3.28105L5.04882 5.04882C5.08007 5.01756 5.12246 5 5.16667 5V2.5V0C3.79638 0 2.48222 0.544344 1.51328 1.51328L3.28105 3.28105ZM5.16667 2.5V5H79.8333V2.5V0H5.16667V2.5ZM79.8333 2.5V5C79.8775 5 79.9199 5.01756 79.9512 5.04882L81.719 3.28105L83.4867 1.51328C82.5178 0.544343 81.2036 0 79.8333 0V2.5ZM81.719 3.28105L79.9512 5.04882C79.9824 5.08006 80 5.12245 80 5.16667H82.5H85C85 3.79639 84.4557 2.48223 83.4867 1.51328L81.719 3.28105ZM82.5 5.16667H80V79.8333H82.5H85V5.16667H82.5ZM82.5 79.8333H80C80 79.8775 79.9824 79.9199 79.9512 79.9512L81.719 81.719L83.4867 83.4867C84.4557 82.5178 85 81.2036 85 79.8333H82.5ZM81.719 81.719L79.9512 79.9512C79.9199 79.9824 79.8775 80 79.8333 80V82.5V85C81.2036 85 82.5178 84.4557 83.4867 83.4867L81.719 81.719ZM79.8333 82.5V80H5.16667V82.5V85H79.8333V82.5ZM5.16667 82.5V80C5.12245 80 5.08006 79.9824 5.04882 79.9512L3.28105 81.719L1.51328 83.4867C2.48223 84.4557 3.79639 85 5.16667 85V82.5ZM3.28105 81.719L5.04882 79.9512C5.01756 79.9199 5 79.8775 5 79.8333H2.5H0C0 81.2036 0.544343 82.5178 1.51328 83.4867L3.28105 81.719Z' fill='%23FAFAFA'/%3E%3C/svg%3E%0A");
+    background-color: var(--morado-color);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    display: block;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    animation: mostrar-flecha linear both;
+    animation-timeline: scroll(root);
+    animation-range: 400px 460px;
+    transition: background-color 0.2s ease;
+}
+
+.subir-arriba:hover {
+    background-color: var(--azul-electrico);
+}
+
+@keyframes mostrar-flecha {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+TABLET Y MÓVIL
+============================================================ */
+
+/* Tablet y pantallas medianas */
+@media (max-width: 1024px) {
+    .subir-arriba {
+        right: 60px;
+        bottom: 120px;
+    }
+}
+
+/* Móvil */
+@media (max-width: 700px) {
+    .subir-arriba {
+        right: 40px;
+        bottom: 110px;
+        width: 44px;
+        height: 44px;
+    }
 }
 
 /* ============================================================
