@@ -19,6 +19,14 @@
     padding: 0;
 }
 
+a {
+    color: var(--azul-electrico);
+}
+
+a:hover {
+    color: var(--morado-color);
+}
+
 ::selection {
     background-color: var(--azul-electrico);
     color: var(--gris-fondo-color);
