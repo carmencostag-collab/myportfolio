@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../estilos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carmen Costa Portfolio</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23CD83FF'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+    <a href="#top" class="subir-arriba" aria-label="Volver arriba"></a>
+
+    <header class="hero">
+
+        <nav>
+            <div>
+                <a href="#proyects" aria-current="page">PROYECTOS</a>
+                <a href="aboutme.html">SOBRE MÍ</a>
+                <a href="contact.html">CONTACTO</a>
+                <details class="selector-idioma">
+                    <summary aria-label="Idioma: Español">
+                        <img src="../imgs/flags/es.svg" alt="bandera española">
+                        <span>ES</span>
+                    </summary>
+                    <a href="../index.html" lang="en" hreflang="en">
+                        <img src="../imgs/flags/gb.svg" alt="bandera inglesa">
+                        <span>ENG</span>
+                    </a>
+                </details>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-bg-clip" aria-hidden="true">
+                <img src="../imgs/index/hero-selfie-semitono.webp" alt="Selfie morada">
+            </div>
+
+            <div class="hero-texts">
+                <h1 class="hero-name">CARMEN<br />COSTA</h1>
+                <h2 class="hero-subtitle">DISEÑO GRÁFICO<br />Y WEB</h2>
+
+                <div class="hero-bio">
+                    <p class="reveal-text">
+                        ¡Hola! Me llamo Carmen Costa y soy <b>diseñadora gráfica</b> con más de 9 años de experiencia
+                        creando
+                        identidades visuales, espacios de marca y piezas digitales. Los programas que más suelo utilizar
+                        son
+                        Adobe Photoshop y Adobe Illustrator pero también uso Premiere, After Effects ¡y en anteriores trabajos incluso
+                        Cinema 4D!
+                        Actualmente también enfoco mi carrera hacia el <b>diseño web y el desarrollo front-end</b>
+                        (HTML5, CSS3, JavaScript y Figma).
+                        <br><br>
+                        Mi fuerte es unir el criterio estético y narrativo de los diseños editorial y experiencial con
+                        interfaces funcionales y orientadas al usuario.
+                        <br><br>
+                        Como puedes ver, has llegado a mi portfolio online. Si te gusta, <b>puedes escribirme a través
+                            de la sección de <a href="contact.html" class="enlace-hero">CONTACTO</a>.</b>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="proyects" class="portfolio-sections">
+        <h2 id="title-explore">EXPLORA MIS PROYECTOS</h2>
+
+        <div class="carpeta carpeta--morada" data-carpeta>
+            <button type="button" class="carpeta-cabecera" aria-expanded="false">
+                <h3 class="carpeta-titulo experiences">EXPERIENCIAS</h3>
+            </button>
+
+            <div class="carpeta-cuerpo">
+                <div class="carpeta-contenido">
+                    <div class="grid-4">
+                        <figure class="proyecto-item">
+                            <a href="experiences/marvelmission.html">
+                                <img src="../imgs/index/experiences-covers/MARVELMISSION_cover.webp"
+                                    alt="Portada de proyecto MARVEL Mission" />
+                            </a>
+                            <figcaption>MARVEL Mission</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="experiences/gotthechallenge.html">
+                                <img src="../imgs/index/experiences-covers/GAMEOFTHRONES_cover.webp"
+                                    alt="Portada de Juego de Tronos El Reto Escape Rooms" />
+                            </a>
+                            <figcaption>Juego de Tronos · El Reto</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="experiences/hotdlegacy.html">
+                                <img src="../imgs/index/experiences-covers/HOUSEOFTHEDRAGON_cover.webp"
+                                    alt="Portada de proyecto La Casa del Dragón El Legado Targaryen" />
+                            </a>
+                            <figcaption>La Casa del Dragón · El Legado Targaryen</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="experiences/spidermanwallcrawl.html">
+                                <img src="../imgs/index/experiences-covers/SPIDEYTOWER_cover.webp"
+                                    alt="Portada Spider-Man Amazing Wall Crawl" />
+                            </a>
+                            <figcaption>Spider-Man · Amazing Wall Crawl</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carpeta carpeta--azul" data-carpeta>
+            <button type="button" class="carpeta-cabecera" aria-expanded="false">
+                <h3 class="carpeta-titulo branding">BRANDING</h3>
+            </button>
+
+            <div class="carpeta-cuerpo">
+                <div class="carpeta-contenido">
+                    <div class="grid-4">
+                        <figure class="proyecto-item">
+                            <a href="branding/kirakira.html">
+                                <img src="../imgs/index/branding-covers/KIRAKIRA_cover.webp"
+                                    alt="KiraKira club cover" />
+                            </a>
+                            <figcaption>KiraKira · Nails Design</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="branding/pcrazy.html">
+                                <img src="../imgs/index/branding-covers/PCRAZY_cover.webp" alt="Portada de logo PCrazy club" />
+                            </a>
+                            <figcaption>PussyCrazy</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="branding/herem.html">
+                                <img src="../imgs/index/branding-covers/HEREM_cover.webp"
+                                    alt="Portada de logo para Herem cómic" />
+                            </a>
+                            <figcaption>Herem Comic</figcaption>
+                        </figure>
+                        <figure class="proyecto-item">
+                            <a href="branding/logofolio.html">
+                                <img src="../imgs/index/branding-covers/LOGOFOLIO_cover.webp"
+                                    alt="Portada de logofolio general" />
+                            </a>
+                            <figcaption>Logofolio general </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carpeta carpeta--lima" data-carpeta>
+            <button type="button" class="carpeta-cabecera" aria-expanded="false">
+                <h3 class="carpeta-titulo illustration">ILUSTRACIÓN</h3>
+            </button>
+
+            <div class="carpeta-cuerpo">
+                <div class="carpeta-contenido-illustration">
+                    <div class="galeria">
+                        <!-- Fila 1 -->
+                        <div class="row-illustrations row-1">
+                            <img src="../imgs/index/illustration/Faust-skeletons.webp"
+                                alt="Fanart de Fausto con esqueletos" />
+                            <img src="../imgs/index/illustration/Faust-red.webp" alt="Fanart de Fausto con fondo rojo"
+                                loading="lazy" />
+                        </div>
+
+                        <!-- Fila 2 -->
+                        <div class="row-illustrations row-2">
+                            <img src="../imgs/index/illustration/skeletons-knight.webp"
+                                alt="Caballero rodeado por esqueletos" loading="lazy" />
+                            <img src="../imgs/index/illustration/griffith-helmet.webp" alt="Fanart de Griffith con casco de Femto"
+                                loading="lazy" />
+                        </div>
+
+                        <!-- Fila 3 -->
+                        <div class="row-illustrations row-3">
+                            <img src="../imgs/index/illustration/hands heart.webp" alt="Manos de monstruo formando un corazón"
+                                loading="lazy" />
+                            <img src="../imgs/index/illustration/mdzs.webp" alt="Fanart Xianxia" loading="lazy" />
+                            <img src="../imgs/index/illustration/merman-hand.webp" alt="Dibujo de sireno"
+                                loading="lazy" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="pie">
+            <p class="texto-pie">Carmen Costa © Todos los derechos reservados. Los assets de cada marca son propiedad de
+                sus respectivos dueños.</p>
+        </div>
+    </footer>
+
+    <script src="../script-js.js" defer></script>
+</body>
+
+</html>

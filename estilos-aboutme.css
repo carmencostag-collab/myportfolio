@@ -514,3 +514,80 @@ TABLET Y MÓVIL
         height: 44px;
     }
 }
+
+/* ---------- Selector de idioma ---------- */
+.selector-idioma {
+    position: relative;
+    z-index: 10;
+    display: inline-block;
+    font-size: 0.8em;
+    color: var(--gris-fondo-color);
+}
+
+.selector-idioma summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    cursor: pointer;
+    list-style: none;
+    color: var(--gris-fondo-color);
+}
+
+.selector-idioma summary::-webkit-details-marker {
+    display: none;
+}
+
+.selector-idioma summary::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 0.3em solid transparent;
+    border-right: 0.3em solid transparent;
+    border-top: 0.4em solid var(--gris-fondo-color);
+}
+
+.selector-idioma img {
+    display: block;
+    flex-shrink: 0;
+    width: 1.3em;
+    height: 1.3em;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.selector-idioma a {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.4em 0.7em;
+    background: var(--negro-texto-color);
+    border: 1px solid var(--gris-fondo-color);
+    color: var(--gris-fondo-color);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.selector-idioma a:hover,
+.selector-idioma a:focus-visible {
+    background: var(--negro-texto-color);
+    color: var(--gris-fondo-color);
+}
+
+.selector-idioma summary:focus-visible {
+    outline: 2px solid var(--negro-texto-color);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .selector-idioma a {
+        position: static;
+        margin-top: 0.4em;
+    }
+}

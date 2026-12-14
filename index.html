@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
     <link rel="stylesheet" href="estilos.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&display=swap" rel="stylesheet">
 
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carmen Costa Portfolio</title>
     <link rel="icon" type="image/svg+xml"
@@ -20,21 +20,31 @@
 </head>
 
 <body>
-    <a href="#top" class="subir-arriba" aria-label="Volver arriba"></a>
+    <a href="#top" class="subir-arriba" aria-label="Back to top"></a>
 
     <header class="hero">
 
         <nav>
             <div>
-                <a href="#proyects" aria-current="page">PROYECTS</a>
+                <a href="#proyects" aria-current="page">PROJECTS</a>
                 <a href="aboutme.html">ABOUT ME</a>
                 <a href="contact.html">CONTACT</a>
+                <details class="selector-idioma">
+                    <summary aria-label="Language: English">
+                        <img src="imgs/flags/gb.svg" alt="">
+                        <span>ENG</span>
+                    </summary>
+                    <a href="es/index.html" lang="es" hreflang="es">
+                        <img src="imgs/flags/es.svg" alt="bandera española">
+                        <span>ES</span>
+                    </a>
+                </details>
             </div>
         </nav>
 
         <div class="hero-content">
             <div class="hero-bg-clip" aria-hidden="true">
-                <img src="../imgs/index/hero-selfie-semitono.webp" alt="">
+                <img src="imgs/index/hero-selfie-semitono.webp" alt="">
             </div>
 
             <div class="hero-texts">
@@ -62,7 +72,7 @@
         </div>
     </header>
     <section id="proyects" class="portfolio-sections">
-        <h2 id="title-explore">EXPLORE MY PROYECTS</h2>
+        <h2 id="title-explore">EXPLORE MY PROJECTS</h2>
 
         <div class="carpeta carpeta--morada" data-carpeta>
             <button type="button" class="carpeta-cabecera" aria-expanded="false">
@@ -96,7 +106,7 @@
                         <figure class="proyecto-item">
                             <a href="experiences/spidermanwallcrawl.html">
                             <img src="imgs/index/experiences-covers/SPIDEYTOWER_cover.webp"
-                                alt="Spider-Man Amazin Wall Crawl cover" />
+                                alt="Spider-Man Amazing Wall Crawl cover" />
                             </a>
                             <figcaption>Spider-Man · Amazing Wall Crawl</figcaption>
                         </figure>
@@ -176,7 +186,6 @@
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </section>
     <footer>

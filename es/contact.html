@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../estilos-contact.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23CD83FF'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+    <a href="#top" class="subir-arriba" aria-label="Volver arriba"></a>
+    <header class="hero">
+        <nav>
+            <div>
+                <a href="index.html">PROYECTOS</a>
+                <a href="aboutme.html">SOBRE MÍ</a>
+                <a href="contact.html" aria-current="page">CONTACTO</a>
+                <details class="selector-idioma">
+                    <summary aria-label="Idioma: Español">
+                        <img src="../imgs/flags/es.svg" alt="">
+                        <span>ES</span>
+                    </summary>
+                    <a href="../contact.html" lang="en" hreflang="en">
+                        <img src="../imgs/flags/gb.svg" alt="English flag">
+                        <span>ENG</span>
+                    </a>
+                </details>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-selfie-wrap" aria-hidden="true">
+                <img src="../imgs/index/selfie-semitono.webp" alt="selfie">
+            </div>
+
+            <div class="hero-texts">
+                <h1 class="hero-name">HOLA</h1>
+                <h2 class="hero-subtitle">MÁNDAME UN<br />MENSAJILLO</h2>
+
+                <div class="hero-bio">
+                    <p>
+                        ¿Te ronda una idea, una pregunta o solo quieres saludar?<b>¡Deja
+                            aquí tu mail y un breve
+                            texto </b>y te responderé en cuanto pueda!<br><br>O si lo prefieres, también puedes utilizar <a
+                            href="mailto:carmencostadesign@gmail.com?subject=Hola%20Carmen&body=Hola%20Carmen"
+                            target="_blank">tu propio correo</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="cv-main">
+
+        <section class="cv-section" aria-labelledby="sec-write">
+            <h2 id="sec-write" class="cv-section-title">ESCRÍBEME</h2>
+
+            <form class="formulario" action="https://formsubmit.co/b0d5a389e86a48084fe8511ef9c5f923" method="POST">
+                <div class="campo">
+                    <label for="email">Tu correo</label>
+                    <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" autocomplete="email"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="message">Tu mensaje</label>
+                    <textarea id="message" name="message" rows="7" minlength="10"
+                        placeholder="¡Ey olvidona! Este es un texto de ejemplo" required></textarea>
+                </div>
+
+                <input type="hidden" name="_subject" value="Nuevo mensaje de tu portfolio">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="campo-trampa" tabindex="-1" autocomplete="off"
+                    aria-hidden="true">
+
+                <button type="submit" class="formulario__boton">ENVIAR</button>
+
+                <p class="formulario__estado" role="status" aria-live="polite"></p>
+                <p class="formulario__nota">Tu dirección será utilizada solamente para responder a tu mensaje.</p>
+            </form>
+        </section>
+
+        <div class="cv-selfie-pie" aria-hidden="true">
+            <img src="../imgs/index/selfie-semitono.webp" alt="selfie">
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="pie">
+            <p class="texto-pie">Carmen Costa © Todos los derechos reservados. Los assets de cada marca son propiedad de
+                sus respectivos dueños.</p>
+        </div>
+    </footer>
+
+    <script src="../contact.js" defer></script>
+
+</body>
+
+</html>
