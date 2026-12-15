@@ -6,7 +6,6 @@
     --negro-texto-color: #0a0a0a;
     --verde-acento: #C8FF4D;
 
-    /* Maqueta del PDF: columna izquierda (selfie, títulos, fechas) + columna derecha */
     --lateral: 20%;                            /* márgenes laterales de toda la página */
     --col-izq: 30%;                            /* ancho de la columna izquierda */
     --sangria: clamp(0.9rem, 2.2vw, 2rem);     /* sangría del texto respecto a su línea */
@@ -55,6 +54,10 @@ nav div > a {
 }
 
 nav div > a[aria-current="page"] {
+    color: var(--negro-texto-color);
+}
+
+nav div>a:hover {
     color: var(--negro-texto-color);
 }
 
@@ -307,6 +310,16 @@ nav div > a[aria-current="page"] {
     object-position: 0 50%;
     transform: translate(-50%, -50%) rotate(90deg);
     display: block;
+}
+
+.enlace-hero {
+    color: var(--azul-electrico);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.enlace-hero:hover {
+    color: var(--morado-color);
 }
 
 /* ============================================================
